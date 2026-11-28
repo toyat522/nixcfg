@@ -43,7 +43,7 @@ exec swayidle -w \
   before-sleep '@swaylock@ -f'
 
 # Autotiling
-exec_always autotiling
+exec autotiling
 
 # Volume
 bindsym XF86AudioRaiseVolume exec wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.02+
