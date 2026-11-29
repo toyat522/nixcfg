@@ -106,7 +106,7 @@ sudo nixos-rebuild switch --flake .#<hostname>
 home-manager switch --flake .#<config> --impure
 ```
 
-> Configuration options are `work-laptop`, `intel`, `nvidia`, or `jetson`.
+> Configuration options are `work-machine`, `intel`, `nvidia`, or `jetson`.
 
 ### Zsh Shell
 

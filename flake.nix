@@ -64,7 +64,7 @@
       });
 
       homeConfigurations = {
-        work-laptop = mkHome "x86_64-linux" [ ./hosts/work-laptop/home.nix (nixGL "intel") ];
+        work-machine = mkHome "x86_64-linux" [ ./hosts/work-machine/home.nix (nixGL "intel") ];
         intel = mkHome "x86_64-linux" [ ./hosts/generic-linux/home.nix genericIdentity (nixGL "intel") ];
         nvidia = mkHome "x86_64-linux" [ ./hosts/generic-linux/home.nix genericIdentity (nixGL "nvidia") ];
         jetson = mkHome "aarch64-linux" [ ./hosts/generic-linux/home.nix genericIdentity ];
