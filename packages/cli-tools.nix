@@ -11,6 +11,7 @@ pkgs: with pkgs; [
   pre-commit
   ripgrep
   screen
+  stow
   tcpdump
   tmuxp
   unzip
