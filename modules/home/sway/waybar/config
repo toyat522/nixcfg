@@ -8,7 +8,7 @@
 
   "modules-left": ["custom/launcher"],
   "modules-center": ["sway/workspaces"],
-  "modules-right": ["backlight", "pulseaudio", "network", "battery", "clock"],
+  "modules-right": ["backlight", "pulseaudio", "network#ethernet", "network#wifi", "battery", "clock"],
 
   "custom/launcher": {
     "format": "<span size='14336'></span>",
@@ -47,7 +47,18 @@
     "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
   },
 
-  "network": {
+  "network#ethernet": {
+    "interface": "e*",
+    "rfkill": false,
+    "format": "󰈀 ",
+    "format-linked": "",
+    "format-disconnected": "",
+    "tooltip-format": "Ethernet: {ifname} ({ipaddr})"
+  },
+
+  "network#wifi": {
+    "interface": "wl*",
+    "format": "󰤨 ",
     "format-wifi": "󰤨 ",
     "format-disconnected": "󰤭 ",
     "format-linked": "󰤨 ",

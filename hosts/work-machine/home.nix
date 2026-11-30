@@ -25,7 +25,8 @@
 
   xdg.configFile."sway/config".text = lib.mkAfter ''
     output eDP-1 scale 2 position 0 0
-    output HDMI-A-1 mode 3440x1440 scale 2 position 0 -720
+    # Center the Dell above the laptop; match the display across dock ports
+    output "Dell Inc. DELL C3422WE 81YX1H3" mode 3440x1440 scale 1 position -760 -1440
   '';
 
   home.packages = with pkgs; [
