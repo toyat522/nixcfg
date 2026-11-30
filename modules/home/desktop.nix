@@ -50,7 +50,8 @@
       size = 14.0;
     };
     keybindings = {
-      "shift+enter" = "send_text all \\n";
+      # CSI-u Shift+Enter (not \n, which is Ctrl+J and is bound to pi's altScreen.lineDown)
+      "shift+enter" = "send_text all \\x1b[13;2u";
     };
     shellIntegration.enableZshIntegration = false;
     settings = {
