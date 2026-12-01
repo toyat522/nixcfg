@@ -39,7 +39,7 @@ exec fcitx5 -d --replace --disable classicui
 
 # Screen idle/lock
 exec swayidle -w \
-  timeout 300 '@swaylock@ -f' \
+  timeout 1800 '@swaylock@ -f' \
   before-sleep '@swaylock@ -f'
 
 # Autotiling
