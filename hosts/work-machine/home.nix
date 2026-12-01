@@ -24,9 +24,9 @@
   i18n.inputMethod.fcitx5.settings.addons.waylandim.globalSection.PersistentVirtualKeyboard = true;
 
   xdg.configFile."sway/config".text = lib.mkAfter ''
-    output eDP-1 scale 2 position 0 0
-    # Center the Dell above the laptop; match the display across dock ports
-    output "Dell Inc. DELL C3422WE 81YX1H3" mode 3440x1440 scale 1 position -760 -1440
+    # Center the Dell above the laptop
+    output eDP-1 scale 2 position 760 1440
+    output "Dell Inc. DELL C3422WE 81YX1H3" mode 3440x1440 scale 1 position 0 0
   '';
 
   home.packages = with pkgs; [
