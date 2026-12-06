@@ -20,6 +20,14 @@
   home.sessionPath = [ "$HOME/dev/ngc-cli" ];
   home.sessionVariables.ISAAC_ROS_WS = "${config.home.homeDirectory}/dev/workspaces/isaac/";
 
+  programs.kitty.extraConfig = ''
+    env LD_LIBRARY_PATH
+    env LIBGL_DRIVERS_PATH
+    env GBM_BACKENDS_PATH
+    env LIBVA_DRIVERS_PATH
+    env __EGL_VENDOR_LIBRARY_FILENAMES
+  '';
+
   # Avoid input-method focus loops with Ubuntu's Sway 1.9.
   i18n.inputMethod.fcitx5.settings.addons.waylandim.globalSection.PersistentVirtualKeyboard = true;
 
