@@ -4,6 +4,7 @@
   home.packages = (import ../../packages/cli-tools.nix pkgs) ++ [
     (import ../../packages/neovim { inherit pkgs; })
     (import ../../packages/tmux { inherit pkgs; })
+    pkgs.kitty.terminfo
   ];
 
   home.sessionPath = [ "$HOME/.local/bin" ];

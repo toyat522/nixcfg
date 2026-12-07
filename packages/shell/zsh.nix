@@ -42,7 +42,10 @@
     alias bat='bat -p'
     alias cat='bat -p'
     alias ls='eza -g --color=always'
-    alias ssh='TERM=xterm-256color ssh'
+    # Preserve xterm-kitty over SSH so the remote shell can enable inline graphics.
+    if [[ $TERM != xterm-kitty ]]; then
+      alias ssh='TERM=xterm-256color ssh'
+    fi
     alias tks='tmux kill-session'
     alias vi='nvim'
     alias vim='nvim'
@@ -52,5 +55,12 @@
     eval "$(${pkgs.zoxide}/bin/zoxide init zsh --cmd cd)"
 
     [[ -r "''${XDG_CONFIG_HOME:-$HOME/.config}/secrets.env" ]] && source "''${XDG_CONFIG_HOME:-$HOME/.config}/secrets.env"
+
+    # Enable Kitty graphics over SSH for Pi only
+    if [[ $TERM == xterm-kitty && -z $TMUX && -z $STY ]]; then
+      pi() {
+        PI_IMAGE_PROTOCOL="''${PI_IMAGE_PROTOCOL-kitty}" command pi "$@"
+      }
+    fi
   '';
 }
