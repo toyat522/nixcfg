@@ -42,8 +42,8 @@
     alias bat='bat -p'
     alias cat='bat -p'
     alias ls='eza -g --color=always'
-    # Preserve xterm-kitty over SSH so the remote shell can enable inline graphics.
-    if [[ $TERM != xterm-kitty ]]; then
+    # Preserve Kitty and tmux terminal types so remote Pi can choose the graphics path.
+    if [[ $TERM != xterm-kitty && $TERM != tmux-256color ]]; then
       alias ssh='TERM=xterm-256color ssh'
     fi
     alias tks='tmux kill-session'

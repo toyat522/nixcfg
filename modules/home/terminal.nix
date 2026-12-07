@@ -4,8 +4,10 @@
   home.packages = (import ../../packages/cli-tools.nix pkgs) ++ [
     (import ../../packages/neovim { inherit pkgs; })
     (import ../../packages/tmux { inherit pkgs; })
-    pkgs.kitty.terminfo
   ];
+
+  # System ncurses on Ubuntu does not search the Nix profile for terminfo.
+  home.file.".terminfo/x/xterm-kitty".source = "${pkgs.kitty.terminfo}/share/terminfo/x/xterm-kitty";
 
   home.sessionPath = [ "$HOME/.local/bin" ];
   home.sessionVariables = {
